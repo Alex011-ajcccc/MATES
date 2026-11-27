@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercicis de mates · 4t d'ESO</title>
+<style>
+  :root{
+    --fons:#ffffff;
+    --tinta:#14161a;
+    --accent:#2563eb;
+    --muted:rgba(20,22,26,.6);
+    --linia:rgba(20,22,26,.13);
+    --camp:rgba(20,22,26,.05);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--fons); color:var(--tinta);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.65;
+    transition:background .25s, color .25s;
+  }
+  .barra{height:5px;background:var(--accent);transition:background .25s;}
+  .site{max-width:1080px;margin:0 auto;padding:44px 48px 0;}
+  .site a{color:var(--accent);}
+
+  .cap{display:flex;justify-content:space-between;align-items:flex-start;gap:26px;padding-bottom:24px;}
+  h1{font-size:44px;line-height:1.06;margin:0;font-weight:600;letter-spacing:-.035em;}
+  .sub{font-size:16px;color:var(--muted);margin:10px 0 0;}
+  .caps-dreta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;flex-shrink:0;max-width:330px;}
+  .ghost{
+    font:inherit;font-size:14.5px;padding:8px 15px;border-radius:999px;cursor:pointer;
+    color:var(--muted);text-decoration:none;border:1px solid var(--linia);background:none;
+    transition:color .15s, border-color .15s, background .15s;
+  }
+  .ghost:hover{color:var(--tinta);border-color:var(--tinta);background:var(--camp);}
+
+  .desplegable{border:1px solid var(--linia);border-radius:14px;padding:20px 22px;margin-bottom:22px;}
+  .ajuda{margin:8px 0 14px;padding-left:20px;font-size:15.5px;color:var(--muted);}
+  .ajuda li{margin-bottom:6px;}
+  .mostres{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px;}
+  .mostra{width:52px;height:36px;border-radius:9px;border:1px solid var(--linia);cursor:pointer;padding:0;}
+  .mostra:hover{transform:translateY(-1px);}
+  .colors{display:flex;flex-wrap:wrap;gap:20px;align-items:center;}
+  .campColor{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);}
+  .campColor input{width:40px;height:30px;padding:0;border:1px solid var(--linia);border-radius:7px;background:none;cursor:pointer;}
+  .tanca{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--linia);background:none;color:var(--muted);cursor:pointer;}
+
+  .menu{
+    display:flex;flex-wrap:wrap;gap:8px 28px;
+    padding:0;margin:0 0 38px;border-bottom:1px solid var(--linia);
+  }
+  .menu button{
+    font:inherit;font-size:16.5px;padding:16px 0 13px;cursor:pointer;
+    background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);
+  }
+  .menu button:hover{color:var(--tinta);}
+  .menu button.active{color:var(--tinta);font-weight:600;border-bottom-color:var(--accent);}
+
+  .resueltoPanel{border-left:3px solid var(--linia);padding:6px 0 6px 22px;margin-bottom:30px;font-size:16px;color:var(--muted);line-height:2.3;}
+
+  .blocTeoria{margin-bottom:38px;}
+  .etq{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:500;}
+  .teoria{font-size:17px;color:var(--muted);margin:0;max-width:72ch;}
+
+  .feina{padding-top:2px;}
+  .barraFeina{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;margin-bottom:22px;}
+  .modos{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;}
+  .modo{
+    font:inherit;font-size:15.5px;padding:0 0 4px;cursor:pointer;
+    background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);
+  }
+  .modo:hover{color:var(--tinta);}
+  .modo.activo{color:var(--accent);border-bottom-color:var(--accent);font-weight:500;}
+  .einesFeina{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0;}
+  .eina{
+    font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;
+    color:var(--muted);border:1px solid var(--linia);background:none;
+    transition:color .15s, border-color .15s, background .15s;
+  }
+  .eina:hover{color:var(--accent);border-color:var(--accent);background:var(--camp);}
+
+  #enunciat{font-size:19px;color:var(--muted);margin:0 0 4px;}
+
+  .ejercicio{padding:30px 0 34px;text-align:center;}
+  .expr{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:2.1;}
+
+  .campo{
+    width:112px;height:62px;font-family:Georgia,serif;font-size:34px;text-align:center;
+    border:0;border-bottom:2.5px solid var(--linia);border-radius:0;background:transparent;
+    color:var(--tinta);padding:0 8px;transition:border-color .15s, background .15s;
+  }
+  .campo.curt{width:86px;}
+  .campo:focus{outline:0;border-bottom-color:var(--accent);background:var(--camp);}
+  .campo.ok{border-bottom-color:#16a34a;}
+  .campo.mal{border-bottom-color:#dc2626;}
+
+  .frac{
+    display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+    line-height:1.12;margin:0 12px;font-size:38px;
+  }
+  .frac > span{padding:0 10px;}
+  .frac .inf{border-top:2.5px solid var(--tinta);padding-top:3px;}
+  .frac-buit .campo{width:108px;height:58px;font-size:31px;border-bottom:0;}
+  .frac-buit .campo:focus{background:transparent;}
+  .frac-buit .inf{border-top:2.5px solid var(--linia);}
+
+  .pista{font-size:16px;color:var(--muted);text-align:center;margin:0 0 4px;min-height:24px;}
+  .feedback{font-size:18px;text-align:center;margin:0 0 22px;min-height:28px;line-height:2;}
+  .bien{color:#15803d;font-weight:600;}
+  .mal{color:#b91c1c;font-weight:600;}
+
+  .accions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .accions.esquerra{justify-content:flex-start;}
+  .accions button{
+    font:inherit;font-size:16.5px;padding:14px 30px;border-radius:12px;cursor:pointer;border:0;
+    transition:background .15s, transform .1s;
+  }
+  .accions button:active{transform:translateY(1px);}
+  .accions button:disabled{opacity:.45;cursor:default;}
+  .principal{background:var(--accent);color:#fff;font-weight:500;}
+  .secundari{background:var(--camp);color:var(--tinta);}
+  .secundari:hover{background:var(--linia);}
+
+  .propi{margin-top:50px;border-top:1px solid var(--linia);padding-top:34px;}
+  .blocForm{margin-bottom:38px;}
+  .propi textarea, .propi input[type=text], .campLlarg{
+    width:100%;font:inherit;font-size:17px;color:var(--tinta);background:transparent;
+    border:0;border-bottom:2px solid var(--linia);padding:10px 2px;resize:vertical;
+  }
+  .propi textarea:focus, .propi input:focus, .campLlarg:focus{outline:0;border-bottom-color:var(--accent);}
+  .parella{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:22px;}
+  .parella > div{flex:1 1 260px;}
+  .avis{font-size:14.5px;color:var(--muted);margin:12px 0 0;min-height:20px;}
+
+  .capLlista{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:space-between;align-items:center;}
+  .compta{color:var(--muted);font-weight:400;}
+  .llista{list-style:none;padding:0;margin:10px 0 0;}
+  .llista li{
+    display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;
+    padding:16px 0;border-bottom:1px solid var(--linia);
+  }
+  .llista .txt{font-family:Georgia,serif;font-size:19px;flex:1 1 300px;}
+  .llista .eines{display:flex;gap:8px;flex-shrink:0;}
+  .llista button{
+    font:inherit;font-size:14px;padding:6px 13px;border-radius:999px;cursor:pointer;
+    color:var(--muted);border:1px solid var(--linia);background:none;
+  }
+  .llista button:hover{color:var(--accent);border-color:var(--accent);}
+  .buit{font-size:16px;color:var(--muted);padding:16px 0;}
+
+  .practica{border-top:1px solid var(--linia);margin-top:32px;padding-top:26px;}
+  .enunciatPropi{font-family:Georgia,serif;font-size:27px;margin:6px 0 2px;}
+  .practica .accions{margin-top:22px;}
+  .practica .feedback{text-align:left;margin:12px 0 0;}
+
+  .score{
+    display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;justify-content:space-between;
+    margin-top:52px;padding:24px 0 30px;border-top:1px solid var(--linia);
+  }
+  .marcador{display:flex;gap:40px;}
+  .marcador .num{display:block;font-size:27px;font-weight:600;line-height:1.2;}
+  .marcador .lbl{display:block;font-size:13px;color:var(--muted);}
+
+  @media (max-width:820px){
+    .site{padding:30px 22px 0;}
+    h1{font-size:30px;}
+    .cap{flex-direction:column;}
+    .caps-dreta{justify-content:flex-start;max-width:none;}
+    .expr{font-size:30px;}
+    .campo{width:82px;height:50px;font-size:24px;}
+    .frac{font-size:26px;}
+    .frac-buit .campo{width:76px;height:46px;font-size:22px;}
+    .menu{gap:6px 18px;}
+    .menu button{font-size:15px;padding:12px 0 10px;}
+    .marcador{gap:22px;}
+    .marcador .num{font-size:22px;}
+  }
+  #portal[hidden]{display:none !important;}
+</style>
+</head>
+<body>
+
+<div id="portal" style="position:fixed;inset:0;z-index:50;background:var(--fons);display:flex;align-items:center;justify-content:center;padding:24px"><div style="max-width:380px;width:100%"><h2 style="margin:0 0 6px;font-weight:600">Qui ets?</h2><p class="sub" style="margin:0 0 18px">Escriu el teu nom per entrar.</p><input id="pNom" class="campLlarg" type="text" maxlength="30" autocomplete="off" placeholder="El teu nom"><p class="avis" id="pAvis"></p><div class="accions esquerra"><button class="principal" id="pEntra">Entra</button></div></div></div>
+<div class="barra"></div>
+<div class="site">
+  <header class="cap">
+    <div>
+      <h1><span id="titolTema">Fraccions</span></h1>
+      <p class="sub">Exercicis de mates per a la Mireia · 4t d'ESO</p>
+      <p class="sub" id="sessio"></p>
+    </div>
+    <div class="caps-dreta">
+      <button id="btnAjuda" class="ghost">Ajuda</button>
+      <button id="btnAspecte" class="ghost">Aspecte</button>
+      <button id="btnIdioma" class="ghost" data-ui="idioma">English</button>
+      <a href="#resolt" id="btnResuelto" class="ghost" data-ui="resolt">Exercici resolt</a>
+    </div>
+  </header>
+
+  <div class="desplegable" id="panelAjuda" hidden>
+    <p class="etq">Com funciona</p>
+    <ul class="ajuda">
+      <li>Tria un tema al menú i, si vols, un subtipus.</li>
+      <li>Escriu la resposta als buits i prem <strong>Comprova</strong> o la tecla Retorn.</li>
+      <li><strong>Pista</strong> dona una orientació; <strong>Veure solució</strong> la resol sencera.</li>
+      <li><strong>Esborra</strong> buida el que has escrit i <strong>Copia</strong> copia l'enunciat.</li>
+      <li>A «El meu problema» pots escriure i practicar els teus propis exercicis.</li>
+      <li>A <strong>Aspecte</strong> canvies fons, text i accent; es desa al navegador.</li>
+    </ul>
+    <button class="tanca" id="btnTancaAjuda">Tanca</button>
+  </div>
+
+  <div class="desplegable" id="panelAspecte" hidden>
+    <p class="etq">Temes</p>
+    <div class="mostres" id="mostres"></div>
+    <div class="colors">
+      <label class="campColor">Fons <input type="color" id="colorFons" value="#ffffff"></label>
+      <label class="campColor">Text <input type="color" id="colorText" value="#14161a"></label>
+      <label class="campColor">Accent <input type="color" id="colorAccent" value="#2563eb"></label>
+      <button class="eina" id="btnAtzar">A l'atzar</button>
+      <button class="eina" id="btnRestableix">Restableix</button>
+    </div>
+  </div>
+
+  <nav class="menu" id="menu">
+    <button class="active" data-tema="fraccions">Fraccions</button>
+    <button data-tema="ec1">Ec. Primer Grau</button>
+    <button data-tema="polinomis">Polinomis</button>
+    <button data-tema="radicals">Radicals</button>
+    <button data-tema="monomis">Monomis</button>
+    <button data-tema="idnotables">Id. Notables</button>
+    <button data-tema="factorcomu">Factor comú</button>
+    <button data-tema="potencies">Potències</button>
+    <button data-tema="propi">El meu problema</button>
+  </nav>
+
+  <main>
+    <div class="resueltoPanel" id="panelResuelto" hidden>
+      <div id="resoltCos"></div>
+      <button class="tanca" id="btnCerrar" data-ui="tanca">Tanca</button>
+    </div>
+
+    <section class="blocTeoria">
+      <p class="etq">Teoria</p>
+      <p class="teoria" id="teoria"></p>
+    </section>
+
+    <section class="feina" id="feina">
+      <div class="barraFeina">
+        <div class="modos" id="modos"></div>
+        <div class="einesFeina">
+          <button id="btnEsborra" class="eina">Esborra</button>
+          <button id="btnPista" class="eina" data-ui="pista">Pista</button>
+          <button id="btnResolver" class="eina" data-ui="solucio">Veure solució</button>
+          <button id="btnCopia" class="eina">Copia</button>
+        </div>
+      </div>
+
+      <p id="enunciat"></p>
+
+      <div class="ejercicio" id="blocExercici">
+        <div class="expr" id="expr"></div>
+      </div>
+
+      <p id="pista" class="pista"></p>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+      <div class="accions" id="blocAccions">
+        <button id="btnComprobar" class="principal" data-ui="comprova">Comprova</button>
+        <button id="btnOtro" class="secundari" data-ui="altre">Un altre exercici</button>
+      </div>
+    </section>
+
+    <section class="propi" id="propi" hidden>
+      <div class="blocForm">
+        <p class="etq">Escriu el teu enunciat</p>
+        <textarea id="pEnunciat" rows="2" placeholder="Per exemple: resol 4x − 7 = 9"></textarea>
+        <div class="parella">
+          <div>
+            <p class="etq">Resposta correcta</p>
+            <input id="pResposta" placeholder="x = 4">
+          </div>
+          <div>
+            <p class="etq">Pista (opcional)</p>
+            <input id="pPista" placeholder="Passa el 7 a l'altre costat">
+          </div>
+        </div>
+        <div class="accions esquerra">
+          <button id="pDesa" class="principal">Desa el problema</button>
+          <button id="pNetejaCamp" class="secundari">Buidar els camps</button>
+        </div>
+        <p class="avis" id="pAvis"></p>
+      </div>
+
+      <div class="capLlista">
+        <p class="etq">Els meus problemes <span id="pCompta" class="compta"></span></p>
+        <div class="einesFeina">
+          <button id="pCopia" class="eina">Copia la llista</button>
+          <button id="pNeteja" class="eina">Esborra-ho tot</button>
+        </div>
+      </div>
+      <ul class="llista" id="pLlista"></ul>
+
+      <div class="practica" id="pPractica" hidden>
+        <p class="etq">Practica</p>
+        <p class="enunciatPropi" id="pText"></p>
+        <p class="pista" id="pPistaText"></p>
+        <input id="pCamp" class="campLlarg" placeholder="Escriu la resposta">
+        <p class="feedback" id="pFeedback" aria-live="polite"></p>
+        <div class="accions esquerra">
+          <button id="pComprova" class="principal">Comprova</button>
+          <button id="pVeure" class="secundari">Veure resposta</button>
+          <button id="pSeguent" class="secundari">Un altre</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="score">
+    <div class="marcador">
+      <div><span class="num" id="sAc">0</span><span class="lbl" data-ui="ac">encerts</span></div>
+      <div><span class="num" id="sFa">0</span><span class="lbl" data-ui="fa">errades</span></div>
+      <div><span class="num" id="sPre">&ndash;</span><span class="lbl" data-ui="pre">Percentatge de encert</span></div>
+      <div><span class="num" id="sRa">0</span><span class="lbl" data-ui="ra">ratxa</span></div>
+      <div><span class="num" id="sMe">0</span><span class="lbl" data-ui="me">millor ratxa</span></div>
+    </div>
+    <button id="btnReset" class="eina" data-ui="reset">Esborra les estadístiques</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var expr = document.getElementById('expr');
+  var feedback = document.getElementById('feedback');
+  var pistaEl = document.getElementById('pista');
+  var btnComprobar = document.getElementById('btnComprobar');
+  var temaActual = 'fraccions';
+  var subActual = 'barreja';
+  var ans = [], resuelto = false, seq = 0, dades = null, idioma = 'ca';
+
+  function copia(text, avis){
+    function fet(){ if (avis) avis.textContent = 'Copiat.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(fet, fallback);
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'relative';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); fet(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+
+  var TEMES = [
+    ['#ffffff', '#14161a', '#2563eb'],
+    ['#fbf7ef', '#2b2418', '#b45309'],
+    ['#f2faf5', '#12241a', '#0f766e'],
+    ['#f1f6fd', '#14243a', '#1d4ed8'],
+    ['#fdf3f7', '#331a26', '#be185d'],
+    ['#14161a', '#f2f4f7', '#7aa2ff'],
+    ['#1b2430', '#eef2f7', '#38bdf8'],
+    ['#f7f5ff', '#221b3a', '#7c3aed']
+  ];
+  function hexRgb(h){
+    h = h.replace('#','');
+    if (h.length === 3) h = h.split('').map(function(c){ return c + c; }).join('');
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  function aplicarTema(fons, text, accent){
+    var r = document.documentElement.style;
+    var t = hexRgb(text);
+    r.setProperty('--fons', fons);
+    r.setProperty('--tinta', text);
+    r.setProperty('--accent', accent);
+    r.setProperty('--muted', 'rgba(' + t.join(',') + ',.62)');
+    r.setProperty('--linia', 'rgba(' + t.join(',') + ',.15)');
+    r.setProperty('--camp', 'rgba(' + t.join(',') + ',.06)');
+    document.getElementById('colorFons').value = fons;
+    document.getElementById('colorText').value = text;
+    document.getElementById('colorAccent').value = accent;
+    try { localStorage.setItem('idn_tema', JSON.stringify([fons, text, accent])); } catch(e){}
+  }
+  (function iniTema(){
+    var g = null;
+    try { g = JSON.parse(localStorage.getItem('idn_tema') || 'null'); } catch(e){}
+    if (g && g.length === 3) aplicarTema(g[0], g[1], g[2]);
+    var m = document.getElementById('mostres');
+    TEMES.forEach(function(t){
+      var b = document.createElement('button');
+      b.className = 'mostra';
+      b.style.background = t[0];
+      b.style.borderColor = t[1];
+      b.style.boxShadow = 'inset 0 -12px 0 ' + t[2];
+      b.addEventListener('click', function(){ aplicarTema(t[0], t[1], t[2]); });
+      m.appendChild(b);
+    });
+    ['colorFons','colorText','colorAccent'].forEach(function(id){
+      document.getElementById(id).addEventListener('input', function(){
+        aplicarTema(
+          document.getElementById('colorFons').value,
+          document.getElementById('colorText').value,
+          document.getElementById('colorAccent').value
+        );
+      });
+    });
+  })();
+  function alterna(id){
+    var p = document.getElementById(id);
+    p.hidden = !p.hidden;
+  }
+  document.getElementById('btnAjuda').addEventListener('click', function(){ alterna('panelAjuda'); });
+  document.getElementById('btnTancaAjuda').addEventListener('click', function(){ document.getElementById('panelAjuda').hidden = true; });
+  document.getElementById('btnAspecte').addEventListener('click', function(){ alterna('panelAspecte'); });
+  document.getElementById('btnRestableix').addEventListener('click', function(){
+    aplicarTema('#ffffff', '#14161a', '#2563eb');
+  });
+  document.getElementById('btnAtzar').addEventListener('click', function(){
+    var t = TEMES[Math.floor(Math.random() * TEMES.length)];
+    aplicarTema(t[0], t[1], t[2]);
+  });
+
+  var UI = {
+    ca: { idioma:'English', resolt:'Exercici resolt', tanca:'Tanca', comprova:'Comprova', pista:'Pista',
+          altre:'Un altre exercici', solucio:'Veure solució', ac:'encerts', fa:'errades', pre:'Percentatge de encert',
+          ra:'ratxa', me:'millor ratxa', reset:'Esborra les estadístiques', tipus:"Tipus d'exercici:",
+          buit:'Omple tots els buits.', correcte:'Correcte! ',
+          incorrecte:'Incorrecte. Prem «Veure solució» o «Un altre exercici».', sol:'Solució: ' },
+    en: { idioma:'Català', resolt:'Worked example', tanca:'Close', comprova:'Check', pista:'Hint',
+          altre:'Another exercise', solucio:'Show solution', ac:'correct', fa:'wrong', pre:'accuracy',
+          ra:'streak', me:'best streak', reset:'Clear statistics', tipus:'Exercise type:',
+          buit:'Fill in every blank.', correcte:'Correct! ',
+          incorrecte:'Wrong. Press “Show solution” or “Another exercise”.', sol:'Solution: ' }
+  };
+  function t(k){ return UI[idioma][k]; }
+  function aplicarUi(){
+    document.querySelectorAll('[data-ui]').forEach(function(el){ el.textContent = t(el.dataset.ui); });
+    document.documentElement.lang = idioma;
+  }
+
+  var S = {ac:0, fa:0, ra:0, me:0};
+  try {
+    var raw = localStorage.getItem('idn_stats_v3');
+    if (raw) S = JSON.parse(raw);
+    var lg = localStorage.getItem('idn_idioma');
+    if (lg === 'en' || lg === 'ca') idioma = lg;
+  } catch(e){}
+  function guardar(){ try { localStorage.setItem('idn_stats_v3', JSON.stringify(S)); } catch(e){} }
+  function pintarStats(){
+    document.getElementById('sAc').textContent = S.ac;
+    document.getElementById('sFa').textContent = S.fa;
+    document.getElementById('sRa').textContent = S.ra;
+    document.getElementById('sMe').textContent = S.me;
+    var tot = S.ac + S.fa;
+    document.getElementById('sPre').textContent = tot ? Math.round(S.ac * 100 / tot) + '%' : '–';
+  }
+
+  function rnd(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
+  function nz(min, max){ var v = 0; while (v === 0) v = rnd(min, max); return v; }
+  function tria(l){ return l[rnd(0, l.length - 1)]; }
+  function gcd(x, y){ x = Math.abs(x); y = Math.abs(y); while (y) { var q = y; y = x % y; x = q; } return x || 1; }
+  function simplificaRad(rad){
+    var k = 1;
+    for (var f = 2; f*f <= rad; f++){ while (rad % (f*f) === 0){ rad /= f*f; k *= f; } }
+    return { k: k, n: rad };
+  }
+  function frac(n, d){ return '<span class="frac"><span>' + n + '</span><span class="inf">' + d + '</span></span>'; }
+  function fracBuit(){ return '<span class="frac frac-buit"><span><span class="h"></span></span><span class="inf"><span class="h"></span></span></span>'; }
+  function poly(l){
+    var out = '';
+    l.forEach(function(p){
+      if (p.k === 0) return;
+      var abs = Math.abs(p.k);
+      var coef = (abs === 1 && p.v) ? '' : abs;
+      if (out === '') out += (p.k < 0 ? '−' : '') + coef + p.v;
+      else out += ' ' + (p.k < 0 ? '−' : '+') + ' ' + coef + p.v;
+    });
+    return out === '' ? '0' : out;
+  }
+
+  var temes = {
+    fraccions: {
+      nom: 'Fraccions',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'suma', et:'Suma'}, {clau:'resta', et:'Resta'},
+                {clau:'producte', et:'Multiplicació'}, {clau:'divisio', et:'Divisió'}],
+      teoria: 'Per sumar o restar fraccions es redueix primer a comú denominador. Per multiplicar es multipliquen numeradors i denominadors, i per dividir es multiplica en creu. Sempre se simplifica el resultat.',
+      resolt: '<strong>Exemple.</strong> ' + frac(2,3) + ' + ' + frac(1,4) + ' = ' + frac(8,12) + ' + ' + frac(3,12) + ' = ' + frac(11,12) + '<br>' + frac(3,5) + ' · ' + frac(10,9) + ' = ' + frac(30,45) + ' = ' + frac(2,3) + '<br>' + frac(2,3) + ' : ' + frac(4,5) + ' = ' + frac(10,12) + ' = ' + frac(5,6),
+      gen: function(){
+        var sub = subActual === 'barreja' ? tria(['suma','resta','producte','divisio']) : subActual;
+        var a = rnd(1,9), b = rnd(2,9), c = rnd(1,9), d = rnd(2,9);
+        var num, den, passos, op;
+        if (sub === 'resta' && a*d < c*b){ var tmp=a; a=c; c=tmp; tmp=b; b=d; d=tmp; }
+        if (sub === 'suma'){
+          op = '+'; num = a*d + c*b; den = b*d;
+          passos = 'Comú denominador (' + den + '): ' + frac(a,b) + ' + ' + frac(c,d) + ' = ' + frac(a+'·'+d+' + '+c+'·'+b, b+'·'+d) + ' = ' + frac(num, den) + '.';
+        } else if (sub === 'resta'){
+          op = '−'; num = a*d - c*b; den = b*d;
+          passos = 'Comú denominador (' + den + '): ' + frac(a,b) + ' − ' + frac(c,d) + ' = ' + frac(a+'·'+d+' − '+c+'·'+b, b+'·'+d) + ' = ' + frac(num, den) + '.';
+          if (num === 0){ num = a*d + c*b; passos = 'Són iguals, el resultat és 0/1. Comú denominador: ' + frac(num, den) + '.'; }
+        } else if (sub === 'producte'){
+          op = '·'; num = a*c; den = b*d;
+          passos = 'Multiplica numeradors i denominadors: ' + frac(a,b) + ' · ' + frac(c,d) + ' = ' + frac(a+'·'+c, b+'·'+d) + ' = ' + frac(num, den) + '.';
+        } else {
+          op = ':'; num = a*d; den = b*c;
+          passos = 'Multiplica en creu: ' + frac(a,b) + ' : ' + frac(c,d) + ' = ' + frac(a+'·'+d, b+'·'+c) + ' = ' + frac(num, den) + '.';
+        }
+        var g = gcd(num, den), sn = num/g, sd = den/g;
+        if (sd < 0){ sn = -sn; sd = -sd; }
+        return {
+          enunciat: sub === 'suma' ? 'Calcula la suma i simplifica:' : sub === 'resta' ? 'Calcula la resta i simplifica:' : sub === 'producte' ? 'Calcula el producte i simplifica:' : 'Calcula la divisió i simplifica:',
+          expr: frac(a,b) + ' ' + op + ' ' + frac(c,d) + ' = ' + fracBuit(),
+          ans: [sn, sd],
+          pista: sub === 'suma' || sub === 'resta' ? 'Redueix a comú denominador i després simplifica dividint pel màxim comú divisor.' : sub === 'producte' ? 'Multiplica numeradors entre ells i denominadors entre ells, i simplifica.' : 'Multiplica en creu i simplifica.',
+          sol: passos + ' Simplificant: ' + frac(num, den) + ' = ' + frac(sn, sd) + '.'
+        };
+      }
+    },
+
+    ec1: {
+      nom: 'Equacions de primer grau',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'senzilla', et:'Senzilles'}, {clau:'dosmembres', et:'Amb x als dos membres'}],
+      teoria: "Per resoldre una equació de primer grau s'agrupen les x en un membre i els nombres en l'altre, i es divideix pel coeficient de la x.",
+      resolt: '<strong>Exemple.</strong> 3x + 5 = 7x − 11 → 3x − 7x = −11 − 5 → −4x = −16 → x = 4.',
+      gen: function(){
+        var sub = subActual === 'barreja' ? tria(['senzilla','dosmembres']) : subActual;
+        var x0 = nz(-9, 9), a = nz(2, 9), b = rnd(-12, 12);
+        if (sub === 'senzilla'){
+          var c1 = a*x0 + b;
+          return {
+            enunciat: 'Resol l\'equació:',
+            expr: poly([{k:a, v:'x'}, {k:b, v:''}]) + ' = ' + c1 + ' &nbsp; x = <span class="h"></span>',
+            ans: [x0],
+            pista: 'Passa el terme independent a l\'altre membre canviant-li el signe i divideix pel coeficient.',
+            sol: poly([{k:a, v:'x'}, {k:b, v:''}]) + ' = ' + c1 + ' → ' + a + 'x = ' + (c1-b) + ' → x = ' + (c1-b) + '/' + a + ' = ' + x0 + '.'
+          };
+        }
+        var c2 = a; while (c2 === a) c2 = nz(-9, 9);
+        var d2 = (a - c2) * x0 + b;
+        return {
+          enunciat: 'Resol l\'equació:',
+          expr: poly([{k:a, v:'x'}, {k:b, v:''}]) + ' = ' + poly([{k:c2, v:'x'}, {k:d2, v:''}]) + ' &nbsp; x = <span class="h"></span>',
+          ans: [x0],
+          pista: 'Agrupa les x en un membre i els nombres en l\'altre, canviant els signes.',
+          sol: poly([{k:a, v:'x'}, {k:b, v:''}]) + ' = ' + poly([{k:c2, v:'x'}, {k:d2, v:''}]) + ' → ' + (a-c2) + 'x = ' + (d2-b) + ' → x = ' + (d2-b) + '/' + (a-c2) + ' = ' + x0 + '.'
+        };
+      }
+    },
+
+    polinomis: {
+      nom: 'Polinomis',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'suma', et:'Suma'}, {clau:'resta', et:'Resta'}, {clau:'monomi', et:'Per un monomi'}],
+      teoria: 'Per sumar o restar polinomis es treballa amb els coeficients dels termes semblants (mateix grau). Per multiplicar per un monomi es multiplica el monomi per cada terme.',
+      resolt: '<strong>Exemple.</strong> (3x² − 4x + 5) + (2x² + x − 7) = 5x² − 3x − 2.<br>2·(3x² − x + 4) = 6x² − 2x + 8.',
+      gen: function(){
+        var sub = subActual === 'barreja' ? tria(['suma','resta','monomi']) : subActual;
+        var A = [nz(-5,5), nz(-6,6), nz(-9,9)];
+        var Ahtml = '(' + poly([{k:A[0],v:'x<sup>2</sup>'},{k:A[1],v:'x'},{k:A[2],v:''}]) + ')';
+        var B = [nz(-5,5), nz(-6,6), nz(-9,9)];
+        if (sub === 'monomi'){
+          var k = nz(-4, 4);
+          var r = [A[0]*k, A[1]*k, A[2]*k];
+          return {
+            enunciat: 'Multiplica i dona els coeficients del resultat:',
+            expr: k + '·' + Ahtml + ' = <span class="h" data-tip="curt"></span>x<sup>2</sup> + <span class="h" data-tip="curt"></span>x + <span class="h" data-tip="curt"></span>',
+            ans: r,
+            pista: 'Multiplica ' + k + ' per cada coeficient, vigilant els signes.',
+            sol: k + '·' + Ahtml + ' = ' + poly([{k:r[0],v:'x<sup>2</sup>'},{k:r[1],v:'x'},{k:r[2],v:''}]) + '.'
+          };
+        }
+        var signe = sub === 'suma' ? '+' : '−';
+        var r2 = sub === 'suma' ? [A[0]+B[0], A[1]+B[1], A[2]+B[2]] : [A[0]-B[0], A[1]-B[1], A[2]-B[2]];
+        return {
+          enunciat: sub === 'suma' ? 'Suma i dona els coeficients del resultat:' : 'Resta i dona els coeficients del resultat:',
+          expr: Ahtml + ' ' + signe + ' (' + poly([{k:B[0],v:'x<sup>2</sup>'},{k:B[1],v:'x'},{k:B[2],v:''}]) + ') = <span class="h" data-tip="curt"></span>x<sup>2</sup> + <span class="h" data-tip="curt"></span>x + <span class="h" data-tip="curt"></span>',
+          ans: r2,
+          pista: 'Agrupa els termes del mateix grau i opera els coeficients. Pots escriure negatius.',
+          sol: 'x²: ' + A[0] + ' ' + signe + ' ' + B[0] + ' = ' + r2[0] + '; x: ' + A[1] + ' ' + signe + ' ' + B[1] + ' = ' + r2[1] + '; nombres: ' + A[2] + ' ' + signe + ' ' + B[2] + ' = ' + r2[2] + '. Resultat: ' + poly([{k:r2[0],v:'x<sup>2</sup>'},{k:r2[1],v:'x'},{k:r2[2],v:''}]) + '.'
+        };
+      }
+    },
+
+    radicals: {
+      nom: 'Radicals',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'simplifica', et:'Simplificar'}, {clau:'producte', et:'Producte de radicals'}],
+      teoria: 'Un radical se simplifica extraient factors quadrats perfectes: √(a²·b) = a·√b. En multiplicar radicals es multiplica el contingut i després es simplifica.',
+      resolt: '<strong>Exemple.</strong> √50 = √(25·2) = 5√2.<br>√8·√6 = √48 = √(16·3) = 4√3.',
+      gen: function(){
+        var sub = subActual === 'barreja' ? tria(['simplifica','producte']) : subActual;
+        if (sub === 'simplifica'){
+          var k = rnd(2, 7), n = tria([2,3,5,6,7,10,11,13,14,15]);
+          var rad = k*k*n;
+          return {
+            enunciat: 'Simplifica el radical:',
+            expr: '&radic;' + rad + ' = <span class="h" data-tip="curt"></span>&radic;<span class="h" data-tip="curt"></span>',
+            ans: [k, n],
+            pista: 'Busca un quadrat perfecte dins del radicand: ' + k + '² = ' + (k*k) + '.',
+            sol: '&radic;' + rad + ' = &radic;(' + (k*k) + '·' + n + ') = ' + k + '&radic;' + n + '.'
+          };
+        }
+        var r1, r2, s;
+        do {
+          r1 = rnd(2, 20); r2 = rnd(2, 20);
+          s = simplificaRad(r1 * r2);
+        } while (s.n === 1);
+        return {
+          enunciat: 'Multiplica i simplifica el resultat:',
+          expr: '&radic;' + r1 + ' · &radic;' + r2 + ' = <span class="h" data-tip="curt"></span>&radic;<span class="h" data-tip="curt"></span>',
+          ans: [s.k, s.n],
+          pista: 'Multiplica els radicands i després extreu els quadrats perfectes.',
+          sol: '&radic;' + r1 + ' · &radic;' + r2 + ' = &radic;' + (r1*r2) + ' = ' + (s.k === 1 ? '' : s.k) + '&radic;' + s.n + '.'
+        };
+      }
+    },
+
+    monomis: {
+      nom: 'Monomis',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'producte', et:'Producte'}, {clau:'quocient', et:'Quocient'}, {clau:'suma', et:'Suma i resta'}],
+      teoria: 'En multiplicar o dividir monomis s\'opera amb els coeficients i es resten o sumen els exponents. En sumar-ne, han de ser semblants: se sumen els coeficients i es manté la part literal.',
+      resolt: '<strong>Exemple.</strong> (3x²)(4x³) = 12x⁵. (12x⁵):(3x²) = 4x³. 5x² − 2x² = 3x².',
+      gen: function(){
+        var sub = subActual === 'barreja' ? tria(['producte','quocient','suma']) : subActual;
+        var a = nz(-7, 7), b = nz(-7, 7), m = rnd(1, 4), n = rnd(1, 4);
+        if (sub === 'producte'){
+          return {
+            enunciat: 'Calcula el producte:',
+            expr: '(' + a + 'x<sup>' + m + '</sup>)(' + b + 'x<sup>' + n + '</sup>) = <span class="h" data-tip="curt"></span>x^<span class="h" data-tip="curt"></span>',
+            ans: [a*b, m+n],
+            pista: 'Multiplica els coeficients i suma els exponents.',
+            sol: 'Coeficients: ' + a + '·' + b + ' = ' + (a*b) + '. Exponents: ' + m + ' + ' + n + ' = ' + (m+n) + '. Resultat: ' + (a*b) + 'x<sup>' + (m+n) + '</sup>.'
+          };
+        }
+        if (sub === 'quocient'){
+          var q = nz(-6, 6), div = nz(2, 5), dvd = div*q, major = Math.min(m, n) + rnd(1, 3), menor = Math.min(m, n);
+          return {
+            enunciat: 'Calcula el quocient:',
+            expr: '(' + dvd + 'x<sup>' + major + '</sup>) : (' + div + 'x<sup>' + menor + '</sup>) = <span class="h" data-tip="curt"></span>x^<span class="h" data-tip="curt"></span>',
+            ans: [q, major-menor],
+            pista: 'Divideix els coeficients i resta els exponents.',
+            sol: 'Coeficients: ' + dvd + ' : ' + div + ' = ' + q + '. Exponents: ' + major + ' − ' + menor + ' = ' + (major-menor) + '. Resultat: ' + q + 'x<sup>' + (major-menor) + '</sup>.'
+          };
+        }
+        return {
+          enunciat: 'Redueix els termes semblants:',
+          expr: '(' + a + 'x<sup>' + m + '</sup>) + (' + b + 'x<sup>' + m + '</sup>) = <span class="h" data-tip="curt"></span>x^<span class="h" data-tip="curt"></span>',
+          ans: [a+b, m],
+          pista: 'Són semblants: suma els coeficients i manté la part literal.',
+          sol: 'Coeficients: ' + a + ' + ' + b + ' = ' + (a+b) + '. Exponent: ' + m + '. Resultat: ' + (a+b) + 'x<sup>' + m + '</sup>.'
+        };
+      }
+    },
+
+    idnotables: {
+      nom: 'Identitats notables',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'suma', et:"Quadrat d'una suma"}, {clau:'dif', et:"Quadrat d'una diferència"}, {clau:'spd', et:'Suma per diferència'}],
+      teoria: '1. (a + b)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> + 2ab<br>2. (a − b)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> − 2ab<br>3. (a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>',
+      resolt: '<strong>Exemples.</strong> (3x+2)² = 9x² + 12x + 4.<br>(4x−5)² = 16x² − 40x + 25.<br>(2+7x)(2−7x) = 4 − 49x².',
+      gen: function(){
+        var a = rnd(2, 9), b = rnd(1, 9);
+        var tt = subActual === 'barreja' ? tria(['suma','dif','spd']) : subActual;
+        if (tt === 'suma'){
+          return {
+            enunciat: 'Desenvolupa la identitat:',
+            expr: '(' + a + 'x + ' + b + ')<sup>2</sup> = <span class="h" data-tip="curt"></span>x<sup>2</sup> + <span class="h" data-tip="curt"></span>x + <span class="h" data-tip="curt"></span>',
+            ans: [a*a, 2*a*b, b*b],
+            pista: 'Aplica (a + b)² = a² + b² + 2ab, amb a = ' + a + 'x i b = ' + b + '.',
+            sol: '(' + a + 'x + ' + b + ')<sup>2</sup> = ' + (a*a) + 'x<sup>2</sup> + ' + (2*a*b) + 'x + ' + (b*b) + '.'
+          };
+        }
+        if (tt === 'dif'){
+          return {
+            enunciat: 'Desenvolupa la identitat:',
+            expr: '(' + a + 'x − ' + b + ')<sup>2</sup> = <span class="h" data-tip="curt"></span>x<sup>2</sup> − <span class="h" data-tip="curt"></span>x + <span class="h" data-tip="curt"></span>',
+            ans: [a*a, 2*a*b, b*b],
+            pista: 'Aplica (a − b)² = a² + b² − 2ab, amb a = ' + a + 'x i b = ' + b + '.',
+            sol: '(' + a + 'x − ' + b + ')<sup>2</sup> = ' + (a*a) + 'x<sup>2</sup> − ' + (2*a*b) + 'x + ' + (b*b) + '.'
+          };
+        }
+        return {
+          enunciat: 'Desenvolupa la identitat:',
+          expr: '(' + a + 'x + ' + b + ')(' + a + 'x − ' + b + ') = <span class="h" data-tip="curt"></span>x<sup>2</sup> − <span class="h" data-tip="curt"></span>',
+          ans: [a*a, b*b],
+          pista: 'Aplica (a + b)(a − b) = a² − b², amb a = ' + a + 'x i b = ' + b + '.',
+          sol: '(' + a + 'x + ' + b + ')(' + a + 'x − ' + b + ') = ' + (a*a) + 'x<sup>2</sup> − ' + (b*b) + '.'
+        };
+      }
+    },
+
+    factorcomu: {
+      nom: 'Factor comú',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'numeric', et:'Nombres'}, {clau:'ambx', et:'Amb x'}],
+      teoria: 'Extreure factor comú és escriure la suma com a producte del factor repetit per la resta dels termes: ab + ac = a(b + c).',
+      resolt: '<strong>Exemple.</strong> 48 + 60 = 12(4 + 5).<br>15x² + 25x = 5x(3x + 5).',
+      gen: function(){
+        var sub = subActual === 'barreja' ? tria(['numeric','ambx']) : subActual;
+        var f = rnd(2, 9), b = rnd(2, 9), c = rnd(2, 9);
+        if (sub === 'numeric'){
+          return {
+            enunciat: 'Extreu el factor comú:',
+            expr: (f*b) + ' + ' + (f*c) + ' = <span class="h" data-tip="curt"></span> (' + b + ' + <span class="h" data-tip="curt"></span>)',
+            ans: [f, c],
+            pista: 'Busca el nombre que divideix els dos sumands: ' + f + ' divideix ' + (f*b) + ' i ' + (f*c) + '.',
+            sol: (f*b) + ' + ' + (f*c) + ' = ' + f + '·' + b + ' + ' + f + '·' + c + ' = ' + f + '(' + b + ' + ' + c + ').'
+          };
+        }
+        return {
+          enunciat: 'Extreu el factor comú:',
+          expr: (f*f) + 'x<sup>2</sup> + ' + (f*f*b) + 'x = <span class="h" data-tip="curt"></span>x (x + <span class="h" data-tip="curt"></span>)',
+          ans: [f*f, b],
+          pista: 'El factor comú és ' + (f*f) + 'x: apareix en els dos termes.',
+          sol: (f*f) + 'x<sup>2</sup> + ' + (f*f*b) + 'x = ' + (f*f) + 'x(x + ' + b + ').'
+        };
+      }
+    },
+
+    potencies: {
+      nom: 'Potències',
+      opcions: [{clau:'barreja', et:'Barreja'}, {clau:'producte', et:'Producte'}, {clau:'quocient', et:'Quocient'}, {clau:'potpot', et:'Potència de potència'}],
+      teoria: 'Producte de mateixa base: a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>. Quocient: a<sup>m</sup>:a<sup>n</sup> = a<sup>m−n</sup>. Potència d\'una potència: (a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup>.',
+      resolt: '<strong>Exemple.</strong> 2⁵·2³ = 2⁸. 5⁶:5² = 5⁴. (3²)⁴ = 3⁸.',
+      gen: function(){
+        var sub = subActual === 'barreja' ? tria(['producte','quocient','potpot']) : subActual;
+        var a = rnd(2, 9), m = rnd(2, 6), n = rnd(2, 5);
+        if (sub === 'producte'){
+          return {
+            enunciat: 'Expressa com una sola potència:',
+            expr: a + '<sup>' + m + '</sup> · ' + a + '<sup>' + n + '</sup> = ' + a + '^<span class="h" data-tip="curt"></span>',
+            ans: [m+n],
+            pista: 'Mateixa base multiplicant: se sumen els exponents.',
+            sol: a + '<sup>' + m + '</sup> · ' + a + '<sup>' + n + '</sup> = ' + a + '<sup>' + (m+n) + '</sup>.'
+          };
+        }
+        if (sub === 'quocient'){
+          var major = Math.max(m, n) + 1, menor = Math.min(m, n);
+          return {
+            enunciat: 'Expressa com una sola potència:',
+            expr: a + '<sup>' + major + '</sup> : ' + a + '<sup>' + menor + '</sup> = ' + a + '^<span class="h" data-tip="curt"></span>',
+            ans: [major-menor],
+            pista: 'Mateixa base dividint: es resten els exponents.',
+            sol: a + '<sup>' + major + '</sup> : ' + a + '<sup>' + menor + '</sup> = ' + a + '<sup>' + (major-menor) + '</sup>.'
+          };
+        }
+        return {
+          enunciat: 'Expressa com una sola potència:',
+          expr: '(' + a + '<sup>' + m + '</sup>)<sup>' + n + '</sup> = ' + a + '^<span class="h" data-tip="curt"></span>',
+          ans: [m*n],
+          pista: "Potència d'una potència: es multipliquen els exponents.",
+          sol: '(' + a + '<sup>' + m + '</sup>)<sup>' + n + '</sup> = ' + a + '<sup>' + (m*n) + '</sup>.'
+        };
+      }
+    },
+
+    propi: {
+      nom: 'El meu problema',
+      opcions: [],
+      teoria: 'Escriu un enunciat i la seva resposta correcta. Després podràs practicar-lo des de la llista, i l\'aplicació compararà el que escriguis amb la resposta que hagis desat.',
+      resolt: '<strong>Com funciona.</strong> Escriu el problema, la solució i, si vols, una pista. Es desa al navegador i el pots practicar quan vulguis. La comparació és de text: s\'ignoren majúscules i espais sobrers.',
+      gen: function(){ return null; }
+    }
+  };
+
+  var propis = [];
+  try { propis = JSON.parse(localStorage.getItem('idn_propis') || '[]'); } catch(e){ propis = []; }
+  function desaPropis(){ try { localStorage.setItem('idn_propis', JSON.stringify(propis)); } catch(e){} }
+  function norm(s){ return String(s).toLowerCase().replace(/,/g, '.').replace(/\s+/g, ' ').trim(); }
+  function pintarLlista(){
+    var ul = document.getElementById('pLlista');
+    document.getElementById('pCompta').textContent = propis.length ? '(' + propis.length + ')' : '';
+    ul.innerHTML = '';
+    if (!propis.length){
+      ul.innerHTML = '<li class="buit">Encara no has desat cap problema.</li>';
+      return;
+    }
+    propis.forEach(function(p, i){
+      var li = document.createElement('li');
+      var txt = document.createElement('span');
+      txt.className = 'txt';
+      txt.textContent = p.e;
+      var eines = document.createElement('span');
+      eines.className = 'eines';
+      var b1 = document.createElement('button');
+      b1.textContent = 'Practica';
+      b1.addEventListener('click', function(){ practica(i); });
+      var b2 = document.createElement('button');
+      b2.textContent = 'Esborra';
+      b2.addEventListener('click', function(){
+        propis.splice(i, 1); desaPropis(); pintarLlista();
+        document.getElementById('pPractica').hidden = true;
+      });
+      eines.appendChild(b1); eines.appendChild(b2);
+      li.appendChild(txt); li.appendChild(eines);
+      ul.appendChild(li);
+    });
+  }
+  var practicant = -1;
+  function practica(i){
+    if (!propis.length) return;
+    practicant = i;
+    var p = propis[i];
+    document.getElementById('pPractica').hidden = false;
+    document.getElementById('pText').textContent = p.e;
+    document.getElementById('pPistaText').textContent = p.p || '';
+    var c = document.getElementById('pCamp');
+    c.value = '';
+    document.getElementById('pFeedback').textContent = '';
+    document.getElementById('pFeedback').className = 'feedback';
+    c.focus();
+  }
+  document.getElementById('pDesa').addEventListener('click', function(){
+    var e = document.getElementById('pEnunciat').value.trim();
+    var r = document.getElementById('pResposta').value.trim();
+    var avis = document.getElementById('pAvis');
+    if (!e || !r){ avis.textContent = 'Cal escriure l\'enunciat i la resposta.'; return; }
+    propis.push({ e: e, r: r, p: document.getElementById('pPista').value.trim() });
+    desaPropis(); pintarLlista();
+    document.getElementById('pEnunciat').value = '';
+    document.getElementById('pResposta').value = '';
+    document.getElementById('pPista').value = '';
+    avis.textContent = 'Desat. Ja el pots practicar a la llista.';
+  });
+  document.getElementById('pNetejaCamp').addEventListener('click', function(){
+    document.getElementById('pEnunciat').value = '';
+    document.getElementById('pResposta').value = '';
+    document.getElementById('pPista').value = '';
+    document.getElementById('pEnunciat').focus();
+  });
+  document.getElementById('pNeteja').addEventListener('click', function(){
+    if (!propis.length) return;
+    propis = []; desaPropis(); pintarLlista();
+    document.getElementById('pPractica').hidden = true;
+    document.getElementById('pAvis').textContent = 'Has esborrat tots els problemes.';
+  });
+  document.getElementById('pCopia').addEventListener('click', function(){
+    if (!propis.length) return;
+    copia(propis.map(function(p, i){ return (i+1) + '. ' + p.e + '  →  ' + p.r; }).join('\n'), document.getElementById('pAvis'));
+  });
+  document.getElementById('pComprova').addEventListener('click', function(){
+    if (practicant < 0 || !propis[practicant]) return;
+    var fb = document.getElementById('pFeedback');
+    var v = document.getElementById('pCamp').value;
+    if (!v.trim()){ fb.className = 'feedback'; fb.textContent = 'Escriu una resposta.'; return; }
+    if (norm(v) === norm(propis[practicant].r)){
+      S.ac++; S.ra++; if (S.ra > S.me) S.me = S.ra; guardar(); pintarStats();
+      fb.className = 'feedback bien';
+      fb.textContent = 'Correcte!';
+    } else {
+      S.fa++; S.ra = 0; guardar(); pintarStats();
+      fb.className = 'feedback mal';
+      fb.textContent = 'No coincideix amb la resposta desada.';
+    }
+  });
+  document.getElementById('pVeure').addEventListener('click', function(){
+    if (practicant < 0 || !propis[practicant]) return;
+    var fb = document.getElementById('pFeedback');
+    fb.className = 'feedback';
+    fb.textContent = 'Resposta desada: ' + propis[practicant].r;
+  });
+  document.getElementById('pSeguent').addEventListener('click', function(){
+    if (!propis.length) return;
+    practica(rnd(0, propis.length - 1));
+  });
+  document.getElementById('pCamp').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') document.getElementById('pComprova').click();
+  });
+
+  function pintarOpcions(){
+    var cont = document.getElementById('modos');
+    cont.innerHTML = '';
+    var opc = temes[temaActual].opcions;
+    if (!opc || !opc.length){ cont.hidden = true; return; }
+    cont.hidden = false;
+    var et = document.createElement('span');
+    et.className = 'etq';
+    et.textContent = t('tipus');
+    cont.appendChild(et);
+    opc.forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'modo' + (o.clau === subActual ? ' activo' : '');
+      b.textContent = o.et;
+      b.addEventListener('click', function(){ subActual = o.clau; pintarOpcions(); nou(); });
+      cont.appendChild(b);
+    });
+  }
+
+  function pintar(){
+    var t2 = temes[temaActual];
+    document.getElementById('titolTema').textContent = t2.nom;
+    document.getElementById('teoria').innerHTML = t2.teoria;
+    document.getElementById('resoltCos').innerHTML = t2.resolt;
+
+    if (temaActual === 'propi'){
+      document.getElementById('feina').hidden = true;
+      document.getElementById('propi').hidden = false;
+      pintarLlista();
+      return;
+    }
+    document.getElementById('feina').hidden = false;
+    document.getElementById('propi').hidden = true;
+
+    document.getElementById('enunciat').textContent = dades.enunciat;
+    expr.innerHTML = dades.expr;
+    ans = dades.ans;
+    var idx = 0;
+    expr.querySelectorAll('.h').forEach(function(h){
+      var tp = h.dataset.tip || 'num';
+      var el = document.createElement('input');
+      el.className = 'campo' + (tp === 'curt' ? ' curt' : '');
+      el.inputMode = 'numeric';
+      el.autocomplete = 'off';
+      el.dataset.i = idx++;
+      el.setAttribute('aria-label', 'buit ' + idx);
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){
+          e.preventDefault();
+          var tots = Array.prototype.slice.call(expr.querySelectorAll('.campo'));
+          var pos = tots.indexOf(el);
+          if (pos > -1 && pos < tots.length - 1) tots[pos + 1].focus();
+          else comprobar();
+        }
+      });
+      h.replaceWith(el);
+    });
+
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+    pistaEl.textContent = '';
+    btnComprobar.disabled = false;
+    var primer = expr.querySelector('.campo');
+    if (primer) primer.focus();
+  }
+
+  function nou(){
+    seq++;
+    resuelto = false;
+    if (temaActual === 'propi'){ pintar(); return; }
+    dades = temes[temaActual].gen();
+    pintar();
+  }
+
+  function coincideix(valor, correcte){
+    var v = String(valor).replace(',', '.').trim();
+    if (v === '') return false;
+    return Number(v) === correcte;
+  }
+
+  function comprobar(){
+    if (resuelto) return;
+    var camps = expr.querySelectorAll('.campo');
+    var buit = false;
+    camps.forEach(function(c){ if (String(c.value).trim() === '') buit = true; });
+    if (buit){ feedback.textContent = t('buit'); feedback.className = 'feedback'; return; }
+
+    var totBe = true;
+    camps.forEach(function(c, i){ if (!coincideix(c.value, ans[i])) totBe = false; });
+    camps.forEach(function(c, i){
+      c.classList.remove('ok', 'mal');
+      c.classList.add(coincideix(c.value, ans[i]) ? 'ok' : 'mal');
+    });
+
+    if (totBe){
+      resuelto = true;
+      S.ac++; S.ra++; if (S.ra > S.me) S.me = S.ra;
+      guardar(); pintarStats();
+      feedback.className = 'feedback bien';
+      feedback.innerHTML = t('correcte') + dades.sol;
+      btnComprobar.disabled = true;
+      var meu = seq;
+      setTimeout(function(){ if (meu === seq) nou(); }, 2200);
+    } else {
+      S.fa++; S.ra = 0;
+      guardar(); pintarStats();
+      feedback.className = 'feedback mal';
+      feedback.innerHTML = t('incorrecte');
+    }
+  }
+
+  function esborrar(){
+    if (resuelto) return;
+    expr.querySelectorAll('.campo').forEach(function(c){
+      c.value = ''; c.classList.remove('ok', 'mal');
+    });
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+    var p = expr.querySelector('.campo');
+    if (p) p.focus();
+  }
+
+  function copiarEnunciat(){
+    var clon = expr.cloneNode(true);
+    clon.querySelectorAll('input').forEach(function(inp){
+      var s = document.createElement('span');
+      s.textContent = inp.value ? ' ' + inp.value + ' ' : ' ___ ';
+      inp.replaceWith(s);
+    });
+    var text = document.getElementById('enunciat').textContent + '\n' +
+               clon.textContent.replace(/\s+/g, ' ').trim();
+    copia(text, null);
+    pistaEl.textContent = 'Enunciat copiat al porta-retalls.';
+  }
+
+  btnComprobar.addEventListener('click', comprobar);
+  document.getElementById('btnEsborra').addEventListener('click', esborrar);
+  document.getElementById('btnCopia').addEventListener('click', copiarEnunciat);
+  document.getElementById('btnOtro').addEventListener('click', nou);
+  document.getElementById('btnPista').addEventListener('click', function(){ pistaEl.innerHTML = dades.pista; });
+  document.getElementById('btnResolver').addEventListener('click', function(){
+    if (resuelto) return;
+    resuelto = true;
+    var camps = expr.querySelectorAll('.campo');
+    camps.forEach(function(c, i){ c.value = ans[i]; c.classList.add('ok'); });
+    S.fa++; S.ra = 0; guardar(); pintarStats();
+    feedback.className = 'feedback';
+    feedback.innerHTML = t('sol') + dades.sol;
+    btnComprobar.disabled = true;
+  });
+
+  document.querySelectorAll('.menu button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.menu button').forEach(function(o){ o.classList.remove('active'); });
+      b.classList.add('active');
+      temaActual = b.dataset.tema;
+      subActual = 'barreja';
+      pintarOpcions();
+      nou();
+    });
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function(){
+    S = {ac:0, fa:0, ra:0, me:0}; guardar(); pintarStats();
+  });
+
+  var panel = document.getElementById('panelResuelto');
+  document.getElementById('btnResuelto').addEventListener('click', function(e){
+    e.preventDefault();
+    panel.hidden = !panel.hidden;
+  });
+  document.getElementById('btnCerrar').addEventListener('click', function(){ panel.hidden = true; });
+
+  document.getElementById('btnIdioma').addEventListener('click', function(){
+    idioma = idioma === 'ca' ? 'en' : 'ca';
+    try { localStorage.setItem('idn_idioma', idioma); } catch(e){}
+    aplicarUi(); pintarOpcions();
+  });
+
+  aplicarUi();
+  pintarOpcions();
+  pintarStats();
+  nou();
+})();
+
+(function(){
+  var URL_REGISTRE='PEGA_AQUI_LA_URL_DE_GOOGLE';
+  var $=function(i){return document.getElementById(i);};
+  var portal=$('portal'),inp=$('pNom'),avis=$('pAvis'),sessio=$('sessio');
+  var mal=['puta','puto','mierda','merda','cabron','gilipollas','idiota','fuck','shit','nazi','polla','cony','cono','tonto','imbecil'];
+  var nomActual='';
+  function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function valid(n){
+    if(n.length<2||n.length>30) return 'El nom ha de tenir entre 2 i 30 lletres.';
+    if(!/^[A-Za-zÀ-ÖØ-öø-ÿ' .-]+$/.test(n)) return 'Només lletres, sense números ni símbols.';
+    var x=norm(n);
+    for(var i=0;i<mal.length;i++){ if(x.indexOf(mal[i])>-1) return 'Tria un nom adequat.'; }
+    return '';
+  }
+  function obre(){ portal.hidden=false; avis.textContent=''; inp.value=nomActual; inp.focus(); }
+  function entra(n,nou){
+    nomActual=n;
+    try{ localStorage.setItem('idn_nom',n); }catch(e){}
+    portal.hidden=true;
+    sessio.textContent='Sessió iniciada: '+n+' · ';
+    var a=document.createElement('a'); a.href='#'; a.textContent='canvia';
+    a.addEventListener('click',function(e){ e.preventDefault(); obre(); });
+    sessio.appendChild(a);
+    if(nou && URL_REGISTRE.indexOf('http')===0){
+      try{ fetch(URL_REGISTRE,{method:'POST',mode:'no-cors',body:JSON.stringify({nom:n})}).catch(function(){}); }catch(e){}
+    }
+  }
+  function envia(){
+    var v=inp.value.trim(), err=valid(v);
+    if(err){ avis.textContent=err; return; }
+    entra(v,true);
+  }
+  $('pEntra').addEventListener('click',envia);
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') envia(); });
+  var g=''; try{ g=localStorage.getItem('idn_nom')||''; }catch(e){}
+  if(g && !valid(g)) entra(g,false); else inp.focus();
+})();
+</script>
+</body>
+</html>
