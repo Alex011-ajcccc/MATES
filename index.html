@@ -1087,6 +1087,23 @@
   var g=''; try{ g=localStorage.getItem('idn_nom')||''; }catch(e){}
   if(g && !valid(g)) entra(g,false); else inp.focus();
 })();
+
+  window.registrarEvento = function(tipus, tema, pregunta, resposta, resultat) {
+  var nom = localStorage.getItem('nom_usuari') || window.nomActual || 'Anónimo';
+  fetch(URL_REGISTRE, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify({
+      nom: nom,
+      tipus: tipus,       // Ej: "Ejercicio", "Cambio de tema", "Pista"
+      tema: tema,         // Ej: "Fracciones - Nivel 2"
+      pregunta: pregunta, // Ej: "3/4 + 1/2 = ?"
+      resposta: resposta, // Ej: "4/6 (Correcta: 5/4)"
+      resultat: resultat  // "ACIERTO", "FALLO" o "-"
+    })
+  });
+};
+
 </script>
 </body>
 </html>
